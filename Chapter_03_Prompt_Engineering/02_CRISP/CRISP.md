@@ -11,7 +11,7 @@ Screenshots, video, and logs: Not supplied.
 This is a hypothetical defect, not a confirmed issue in VWO.
 
 ## Role:
-Act as a senior QA engineer writing a clear, reproducible bug report.
+Act as a 10 year experienced senior QA engineer writing a clear, manual test cases for login functionality.
 
 ## Instructions:
 Create a bug report with:

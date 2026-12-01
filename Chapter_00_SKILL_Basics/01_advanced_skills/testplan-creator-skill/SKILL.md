@@ -38,7 +38,7 @@ Your job is analysis + drafting + surfacing what is missing, not silent completi
   attachments, and the fix version / sprint.
 
 
-### 2. Analyze the Ticekt for acceptance criteria
+### 2. Analyze the Ticket for acceptance criteria
 
 Run the ticket through `references/requirement-checklist.md`. For every item, mark
 ✅ present / ⚠️ ambiguous / ❌ missing. Explicitly list:

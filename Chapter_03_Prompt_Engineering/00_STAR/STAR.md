@@ -6,7 +6,7 @@
 - Invalid login gives error message "Your email, password, IP address or location did not match"
 
 ## Task: 
-Create a functional test plan for the login module use the template here - Chapter_03_Prompt_Engineering_QA/Template.md
+Create a functional test plan for the login module use the template here - Chapter_03_Prompt_Engineering\templates\TP_Template.mdTemplate.md
 
 ## Action: 
 Define the objectives, scope, and testing approach.
