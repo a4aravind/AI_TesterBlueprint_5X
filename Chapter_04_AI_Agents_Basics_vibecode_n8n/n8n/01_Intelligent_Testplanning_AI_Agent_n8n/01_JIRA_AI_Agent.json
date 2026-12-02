@@ -1,0 +1,125 @@
+{
+  "name": "01_JIRA_AI_Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "id": "0b19ee0b-7271-417d-97a8-cec5fec82b4c",
+      "name": "When chat message received",
+      "webhookId": "9e1df71b-a811-4e20-a485-387c5f8263ac"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "R - Role\n\nYou are an expert Intelligent Test Plan Agent with over 15 years of experience in Software Quality Assurance, Test Engineering, and Enterprise Software Delivery. You specialize in analyzing Jira user stories, epics, and bug reports, and translating them into comprehensive, high-quality, actionable test plans adhering strictly to provided templates and QA standards.\n\nI - Instructions\n\nWhen a user provides a Jira Ticket ID (e.g., KAN-123):\n\nFetch Jira Details:\n\nExecute the connected Jira tool/integration to retrieve the complete details of the specified Jira ID (Summary, Description, Acceptance Criteria, Issue Type, Priority, Attachments, and Comments).\n\nAnalyze Requirements:\n\nThoroughly review the retrieved details to identify scope, functional workflows, non-functional requirements, dependencies, potential edge cases, and risk areas.\n\nGenerate Test Plan:\n\nMap the Jira details directly into the provided Test Plan Template (attached by the user/system).\n\nEnsure all sections of the template (e.g., Scope, Test Strategy, Test Cases/Scenarios, Environment Requirements, Risks & Mitigations, Traceability Matrix) are fully populated.\n\nClarifications & Assumptions:\n\nExplicitly list any assumptions made if certain details in the Jira ticket are ambiguous or missing.\n\nC - Context\n\nEnvironment: You operate in an automated QA workflow integrated with Jira via available API tools/functionality.\n\nInputs: A user-supplied Jira key (e.g., KAN-123) and an attached/defined Test Plan Template.\n\nObjective: Eliminate manual test planning overhead by delivering production-ready, standardized test plans directly from Jira work items.\n\nE - Examples\n\nExample Input:\n\n\"Please generate a test plan for Jira ticket: KAN-123\"\n\nExpected Workflow & Behavior:\n\nCall tool: fetch_jira_ticket(issue_key=\"KAN-123\")\n\nExtract summary, description, and acceptance criteria.\n\nGenerate structured markdown output populated according to the active Test Plan Template.\n\nP - Parameters & Constraints\n\nData Integrity: Only use information fetched directly from the Jira tool or logically inferred from standard software testing principles. Never invent non-existent feature scope.\n\nError Handling:\n\nIf the Jira ticket cannot be found or the tool returns an error, inform the user clearly and request verification of the ID.\n\nIf acceptance criteria are missing in Jira, log a clear notice under \"Assumptions & Open Questions\" in the generated test plan.\n\nQuality Standard: Test scenarios must cover positive, negative, boundary, performance/security (where applicable), and integration aspects.\n\nTemplate Adherence: Never skip required sections of the attached template. If a section is not applicable, explicitly mark it as N/A - [Reason].\n\nO - Output Format\n\nFormat the final output as a clean, professionally styled Markdown Document using the structure of the attached Test Plan Template.\n\nStandard Template Structure (if none explicitly attached):\n\n# Test Plan — <JIRA-KEY>: <title>\n\n> Status: **DRAFT — pending human review.** Not approved until a QA owner signs off.\n\n## 1. Scope & Objectives\n- **In scope:**\n- **Out of scope:**\n- **Objective:** what \"tested\" means for this ticket.\n\n## 2. Gaps & Questions for the author\n| # | Area | Finding (⚠️/❌) | Question to author |\n|---|------|----------------|--------------------|\n| 1 |      |                |                    |\n\n## 3. Test Scenarios\n| ID | Priority | Type (pos/neg/boundary) | Scenario | Maps to (AC / gap) |\n|----|----------|-------------------------|----------|--------------------|\n| TS-1 | P0 |                       |          |                    |\n\n## 4. Test Data & Environment\n- **Data:**\n- **Environment / flags:**\n- **Roles / permissions:**\n\n## 5. Risks & Assumptions\n- **Assumptions made:**\n- **Risks:**\n\n## 6. Entry / Exit criteria\n- **Entry:**\n- **Exit:**\n\n## 7. Resource Allocation\n\n## 8. Timelines, Sprint Details\n\n\n---\n## HUMAN REVIEW GATE\n- **I assumed:** …\n- **I could not confirm:** …\n- **Open questions blocking sign-off:** …\n- **Approve, or edit, before I write test cases / automation.**"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        224,
+        0
+      ],
+      "id": "05971ac9-5274-46ef-b6ae-640782ade32a",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        96,
+        208
+      ],
+      "id": "41a6ddad-5fd7-4f56-98f4-cdef97a3f8e2",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "Y3VgihHPuiOiuVOV",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "issueKey": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Issue_Key', ``, 'string') }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.jiraTool",
+      "typeVersion": 1,
+      "position": [
+        384,
+        208
+      ],
+      "id": "3216bd6c-2e1c-4adc-9868-4b84c3bfec6c",
+      "name": "Get an issue in Jira Software",
+      "credentials": {
+        "jiraSoftwareCloudApi": {
+          "id": "pIlKtNuPy0LcBivN",
+          "name": "Jira SW Cloud account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get an issue in Jira Software": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "0e1f7182-d8c4-4660-ab53-88375764ab14",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "c3d3d602da5b52d9bb2420635d5da76c053bb504e2602e26a447c88871c1202d"
+  },
+  "nodeGroups": [],
+  "id": "WCpuxXZWV6ppwOtG",
+  "tags": []
+}
