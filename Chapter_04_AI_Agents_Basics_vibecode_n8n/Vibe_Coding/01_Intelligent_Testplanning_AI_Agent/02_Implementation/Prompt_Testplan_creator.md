@@ -70,14 +70,14 @@ Do NOT:
 ### E — Example
 **Illustrative user input:**
 ```text
-Jira issue ID: KAN-123
+Jira issue ID: VWO-123
 ```
 
 **Expected interaction:**
 ```text
-1. The user enters KAN-123 and submits the request.
+1. The user enters VWO-123 and submits the request.
 2. The frontend displays a loading state.
-3. The backend retrieves KAN-123 using the configured Jira connection.
+3. The backend retrieves VWO-123 using the configured Jira connection.
 4. The backend generates a test plan following the supplied template.
 5. The frontend displays the generated plan with its source Jira issue reference.
 ```
@@ -90,7 +90,7 @@ specify one, populate that field with:
 Insufficient information to determine.
 ```
 
-`KAN-123` is an illustrative input, not evidence of an existing Jira issue. The example does not replace the supplied design or test plan template.
+`VWO-123` is an illustrative input, not evidence of an existing Jira issue. The example does not replace the supplied design or test plan template.
 
 ### P — Parameters
 - Use React for the frontend.
