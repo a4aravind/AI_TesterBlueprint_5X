@@ -16,7 +16,7 @@ The backend reads `../.env` relative to the agent folder. Credentials stay on th
 
 ## Run locally
 
-From this `SRC` folder, install the two small app dependencies:
+From this `src` folder, install the two small app dependencies:
 
 ```powershell
 npm install --prefix backend
@@ -34,10 +34,10 @@ Open the local URL printed by Vite. Use `npm run build` to create the production
 
 ## Deploy to Vercel
 
-The project is configured for a Vercel deployment from this `SRC` folder. The Express backend is served as a Vercel Function, and the Vite build writes static assets to `public/`.
+The project is configured for a Vercel deployment from this `src` folder. The Express backend is served as a Vercel Function, and the Vite build writes static assets to `public/`.
 The backend template copy at `backend/templates/Test_strategy_template.md` is bundled with the function; keep it synchronized with the planning-phase template when that template changes.
 
-1. Create a Vercel project from the repository and set its **Root Directory** to `Chapter_04_AI_Agents_Basics_vibecode_n8n/Vibe_Coding/02_Test_Strategy_Builder_AI_Agent/02_Implementation/SRC`.
+1. Create a Vercel project from the repository and set its **Root Directory** to `Chapter_04_AI_Agents_Basics_vibecode_n8n/Vibe_Coding/02_Test_Strategy_Builder_AI_Agent/02_Implementation/src`.
 2. Set the project name to `teststrategy` if available. Add `a4aravind.teststrategy.vercel.app` under **Settings → Domains** if Vercel allows that domain for your account.
 3. Add these values under **Settings → Environment Variables** for the Production environment (and Preview if needed). Do not upload the local `.env` file:
    - `JIRA_URL`
