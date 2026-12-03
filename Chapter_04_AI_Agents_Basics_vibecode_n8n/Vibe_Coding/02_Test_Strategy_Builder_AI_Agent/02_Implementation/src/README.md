@@ -34,18 +34,20 @@ Open the local URL printed by Vite. Use `npm run build` to create the production
 
 ## Deploy to Vercel
 
-The project is configured for a Vercel deployment from this `src` folder. The Express backend is served as a Vercel Function, and the Vite build writes static assets to `public/`.
-The backend template copy at `backend/templates/Test_strategy_template.md` is bundled with the function; keep it synchronized with the planning-phase template when that template changes.
+The project is configured as a Vercel multi-service project from this `src` folder. Vercel routes `/api/*` to the Express backend and other paths to the Vite frontend.
+The backend template copy at `backend/templates/Test_strategy_template.md` is bundled with the backend; keep it synchronized with the planning-phase template when that template changes.
 
 1. Create a Vercel project from the repository and set its **Root Directory** to `Chapter_04_AI_Agents_Basics_vibecode_n8n/Vibe_Coding/02_Test_Strategy_Builder_AI_Agent/02_Implementation/src`.
-2. Set the project name to `teststrategy` if available. Add `a4aravind.teststrategy.vercel.app` under **Settings → Domains** if Vercel allows that domain for your account.
+2. Select the **Services** application preset and keep both the `backend` and `frontend` services. Set the project name to `teststrategy` if available.
 3. Add these values under **Settings → Environment Variables** for the Production environment (and Preview if needed). Do not upload the local `.env` file:
    - `JIRA_URL`
    - `JIRA_EMAIL`
    - `JIRA_TOKEN`
    - `GROQ_API_KEY`
    - `GROQ_MODEL` = `openai/gpt-oss-20b` (optional; this is the default)
-4. From this folder, authenticate with Vercel CLI in your browser and deploy:
+4. Deploy the project. After deployment, add `a4aravind.teststrategy.vercel.app` under **Settings → Domains** if Vercel allows that domain for your account.
+
+Alternatively, from this folder, authenticate with Vercel CLI in your browser and deploy:
 
 ```powershell
 npx vercel@latest login
@@ -54,4 +56,4 @@ npx vercel@latest deploy
 npx vercel@latest deploy --prod
 ```
 
-The project build configuration is in `vercel.json`. Credentials are read from Vercel's server-side environment and are never embedded in the frontend.
+The service roots and `/api` routing are in `vercel.json`. Credentials are read from Vercel's server-side environment and are never embedded in the frontend.

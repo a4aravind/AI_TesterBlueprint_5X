@@ -1,7 +1,6 @@
 {
   "name": "intelligent-test-strategy-builder",
   "private": true,
-  "type": "module",
   "scripts": {
     "dev:frontend": "npm --prefix frontend run dev",
     "dev:backend": "npm --prefix backend run dev",
