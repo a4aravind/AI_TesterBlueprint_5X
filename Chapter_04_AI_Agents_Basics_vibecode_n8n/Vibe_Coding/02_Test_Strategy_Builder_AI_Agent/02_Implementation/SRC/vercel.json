@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "installCommand": "npm install --prefix backend && npm install --prefix frontend",
+  "functions": {
+    "index.js": {
+      "includeFiles": "backend/templates/Test_strategy_template.md",
+      "maxDuration": 60
+    }
+  }
+}
